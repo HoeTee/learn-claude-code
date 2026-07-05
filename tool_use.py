@@ -206,7 +206,7 @@ if __name__ == "__main__":
     history = []
     while True:
         try: 
-            query = input("\033[36ms02 >> \33[0m") # 输入提示符，带颜色
+            query = input("\033[36mS02 >> \33[0m") # 输入提示符，带颜色
         except (EOFError, KeyboardInterrupt): # 捕获Ctrl+D和Ctrl+C以优雅地退出
             break
         if query.strip().lower() in ("q", "exit", ""): # 输入"q"、"exit"或空字符串退出循环

@@ -103,12 +103,12 @@ def run_one_turn(state: LoopState) -> None:
     # state加上assistant消息
     state.messages.append({"role": "assistant", "content": extract_text(response)})
 
-    if response.finish_reason != "tool_calls": 
+    if response.finish_reason != "tool_calls": # It must not be a tool call
         state.transition_reason = None
         return False
     
     # state加上tool结果消息
-    results = execute_tool_calls(response)
+    results = execute_tool_calls(response) # There must be results.
     if not results:
         state.transition_reason = None
         return False
@@ -117,11 +117,11 @@ def run_one_turn(state: LoopState) -> None:
     state.turn_count += 1
     state.transition_reason = "tool_result"
 
-    return True
+    return True # Then the loop continues.
 
 def agent_loop(state: LoopState):
-    while run_one_turn(state): 
-        pass
+    while run_one_turn(state): # False forces loop to exit.
+        pass # Intentation block
 
 if __name__ == "__main__": 
     
